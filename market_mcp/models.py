@@ -58,3 +58,23 @@ class OrderBook:
             "bids": [{"price": str(l.price), "size": str(l.size)} for l in self.bids[:depth]],
             "asks": [{"price": str(l.price), "size": str(l.size)} for l in self.asks[:depth]],
         }
+
+
+@dataclass(frozen=True)
+class Trade:
+    """One executed trade. side is the taker side: "buy" or "sell"."""
+    price: Decimal
+    size: Decimal
+    side: str
+    time: str  # ISO 8601 timestamp from the exchange
+
+
+@dataclass(frozen=True)
+class Candle:
+    """One OHLC bar. start is the bar's start time in Unix seconds."""
+    start: int
+    open: Decimal
+    high: Decimal
+    low: Decimal
+    close: Decimal
+    volume: Decimal
